@@ -22,14 +22,14 @@
 # consumers not yet on the latest Compose. A required CI leg, released like [stable].
 [previous]
 track = "previous"
-compose = "1.11.1"
-compose-material3 = "1.11.0-alpha07"
+compose = "1.12.2"
+compose-material3 = "1.12.0-alpha03"
 # kotlin omitted -> inherits from libs.versions.toml (Compose 1.11 needs >= 2.3.10).
 xcode = "26.3"
 
 [stable]
-compose = "1.12.2"
-compose-material3 = "1.12.0-alpha03"
+compose = "1.13.0"
+compose-material3 = "1.13.0"
 # kotlin omitted -> inherits 2.4.21 (latest stable) from libs.versions.toml, which is what
 # [next] pins, so a single committed ABI dump stays valid on every channel.
 # Required: Compose's iOS skiko links against a newer SDK than the macos runner
@@ -45,7 +45,7 @@ xcode = "26.3"
 [next]
 track = "prerelease"
 compose = "1.13.0-rc01"
-compose-material3 = "1.13.0-rc01"
+compose-material3 = "1.13.0"
 # Pinned to the same latest-stable Kotlin as [stable] (which inherits it from
 # libs.versions.toml). Kept declared rather than omitted so check-compose-updates.py
 # keeps managing it — the script only tracks `kotlin` for channels that state it.

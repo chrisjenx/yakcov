@@ -52,8 +52,8 @@ kotlin {
     // Public API drift gate: `checkKotlinAbi` fails CI when the committed dump under
     // library/api/ doesn't match the current public surface; `updateKotlinAbi` regenerates it.
     //
-    // `enabled` is set REFLECTIVELY, and it stays that way even though both channels now run
-    // Kotlin 2.4.10, where the reflective lookup finds nothing and no-ops (2.4 removed `enabled`
+    // `enabled` is set REFLECTIVELY, and it stays that way even though every channel now runs
+    // Kotlin 2.4.21, where the reflective lookup finds nothing and no-ops (2.4 removed `enabled`
     // and `klib`; the block's mere presence auto-enables validation). Two opposite hazards make
     // the reflection the only form that is safe on both sides of that version line:
     //   - Naming `enabled` statically is a deprecation-level *error* on 2.4 — it fails this
@@ -72,7 +72,7 @@ kotlin {
     // surface (2.4 stops emitting the synthetic DefaultConstructorMarker bridge constructors 2.3
     // does), and the dump would have to be regenerated per channel or excluded per leg.
     //
-    // Verified by mutation test on 2.4.10 (add a public symbol; `checkKotlinAbi` must FAIL — it
+    // Verified by mutation test on 2.4.10 (re-confirmed clean on 2.4.21) (add a public symbol; `checkKotlinAbi` must FAIL — it
     // does, in all three dumps) plus a clean control. Re-run that check after ANY edit here.
     //
     // Note: the `Checks-Api` job runs on ubuntu-latest, so the Apple entries in
